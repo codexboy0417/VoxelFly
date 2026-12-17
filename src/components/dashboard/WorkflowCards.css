@@ -1,0 +1,115 @@
+.workflow-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e8edf5;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.3px;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.workflow-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 24px 20px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes cardFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.workflow-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 180, 255, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.workflow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-color, #00b4ff), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.workflow-card:hover::before {
+  opacity: 1;
+}
+
+.workflow-card:nth-child(1) { --card-color: #00b4ff; }
+.workflow-card:nth-child(2) { --card-color: #00d4ff; }
+.workflow-card:nth-child(3) { --card-color: #4ecdc4; }
+.workflow-card:nth-child(4) { --card-color: #6c5ce7; }
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8edf5;
+  margin: 0 0 8px 0;
+}
+
+.card-description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0 0 16px 0;
+  white-space: pre-line;
+}
+
+.card-arrow {
+  font-size: 18px;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.workflow-card:hover .card-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .workflow-card {
+    padding: 20px 16px;
+  }
+}

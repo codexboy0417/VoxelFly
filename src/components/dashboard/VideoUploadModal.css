@@ -1,0 +1,1218 @@
+/* ============================================================
+   VideoUploadModal.css
+   AeroLYRA — native glassmorphism upload + reconstruction modal
+   ============================================================ */
+
+/* ─────────────────────────────────────────
+   BACKDROP
+───────────────────────────────────────── */
+.vum-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 10, 22, 0.72);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  animation: vumBackdropIn 0.25s ease both;
+}
+
+@keyframes vumBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─────────────────────────────────────────
+   MODAL SHELL
+───────────────────────────────────────── */
+.vum-modal {
+  width: min(1060px, 96vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 20px;
+  outline: none;
+
+  background: linear-gradient(
+    160deg,
+    rgba(15, 23, 42, 0.97)  0%,
+    rgba(10, 18, 36, 0.98) 60%,
+    rgba(7,  14, 28, 0.99) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 60px rgba(0, 180, 255, 0.07);
+
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+
+  animation: vumModalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes vumModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom scrollbar */
+.vum-modal::-webkit-scrollbar       { width: 5px; }
+.vum-modal::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+.vum-modal::-webkit-scrollbar-thumb { background: rgba(0,180,255,0.25); border-radius: 10px; }
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.vum-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 32px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.vum-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.vum-header-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0,180,255,0.25), rgba(0,100,200,0.15));
+  border: 1px solid rgba(0,180,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00b4ff;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(0,180,255,0.15);
+}
+
+.vum-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin: 0 0 4px;
+  letter-spacing: -0.4px;
+}
+
+.vum-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.vum-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.vum-secure-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(78,205,196,0.06);
+  border: 1px solid rgba(78,205,196,0.18);
+  border-radius: 10px;
+}
+
+.vum-secure-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4ecdc4;
+  line-height: 1.3;
+}
+
+.vum-secure-sub {
+  display: block;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.3;
+}
+
+.vum-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.vum-close-btn:hover {
+  background: rgba(255,255,255,0.09);
+  color: #e8edf5;
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ─────────────────────────────────────────
+   STEP INDICATOR
+───────────────────────────────────────── */
+.vum-steps {
+  display: flex;
+  align-items: center;
+  padding: 20px 32px 0;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.vum-step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.vum-step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.vum-step-circle.active {
+  background: #00b4ff;
+  color: #0a0e1a;
+  box-shadow: 0 0 18px rgba(0,180,255,0.55);
+}
+
+.vum-step-circle.done {
+  background: rgba(78,205,196,0.15);
+  color: #4ecdc4;
+  border: 1px solid rgba(78,205,196,0.4);
+}
+
+.vum-step-circle.pending {
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.vum-step-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vum-step-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: rgba(255,255,255,0.3);
+  transition: color 0.3s ease;
+}
+
+.vum-step-label.active { color: #00b4ff; }
+.vum-step-label.done   { color: #4ecdc4; }
+
+.vum-step-desc {
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+}
+
+.vum-step-line {
+  height: 2px;
+  flex: 1;
+  min-width: 32px;
+  margin: 0 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 1px;
+  transition: background 0.4s ease;
+}
+
+.vum-step-line.done   { background: rgba(78,205,196,0.4); }
+.vum-step-line.active { background: linear-gradient(90deg, #00b4ff 40%, rgba(255,255,255,0.06) 100%); }
+
+/* ─────────────────────────────────────────
+   BODY LAYOUT
+───────────────────────────────────────── */
+.vum-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px 32px;
+  flex: 1;
+}
+
+.vum-body-left,
+.vum-body-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ─────────────────────────────────────────
+   VIDEO PREVIEW PANEL
+───────────────────────────────────────── */
+.vum-preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vum-selected-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(78,205,196,0.06);
+  border: 1px solid rgba(78,205,196,0.18);
+  border-radius: 12px;
+}
+
+.vum-check-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(78,205,196,0.18);
+  color: #4ecdc4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.vum-selected-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vum-selected-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4ecdc4;
+}
+
+.vum-selected-filename {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e8edf5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vum-selected-size {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── Metadata chips ── */
+.vum-meta-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.vum-meta-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.chip-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #00b4ff;
+  line-height: 1.2;
+}
+
+.chip-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.3px;
+}
+
+/* ── Video player ── */
+.vum-video-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.07);
+  aspect-ratio: 16/9;
+}
+
+.vum-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.vum-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.vum-play-overlay:hover {
+  background: rgba(0,0,0,0.2);
+}
+
+.vum-play-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0,180,255,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  box-shadow: 0 0 28px rgba(0,180,255,0.5);
+  transition: transform 0.2s ease;
+}
+
+.vum-play-overlay:hover .vum-play-icon {
+  transform: scale(1.08);
+}
+
+/* ── Frame strip ── */
+.vum-frame-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.vum-frame-thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+  background: rgba(255,255,255,0.04);
+}
+
+.vum-frame-thumb:hover {
+  border-color: rgba(0,180,255,0.5);
+  transform: scale(1.05);
+}
+
+.vum-frame-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vum-frame-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  white-space: nowrap;
+  align-self: flex-end;
+  margin-left: 4px;
+}
+
+/* ─────────────────────────────────────────
+   CONFIG PANEL
+───────────────────────────────────────── */
+.vum-config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 18px 20px;
+  height: 100%;
+}
+
+.vum-config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.vum-config-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8edf5;
+  letter-spacing: -0.2px;
+}
+
+.vum-config-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  background: rgba(0,180,255,0.1);
+  color: #00b4ff;
+  border-radius: 8px;
+  border: 1px solid rgba(0,180,255,0.2);
+  letter-spacing: 0.3px;
+}
+
+.vum-config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.vum-config-row:last-of-type {
+  border-bottom: none;
+}
+
+.vum-config-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.vum-config-icon {
+  font-size: 15px;
+  color: rgba(0,180,255,0.7);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.vum-config-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c8d4e8;
+  line-height: 1.3;
+}
+
+.vum-config-desc {
+  display: block;
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* ── Select ── */
+.vum-select-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  min-width: 140px;
+}
+
+.vum-select {
+  width: 100%;
+  padding: 7px 28px 7px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #c8d4e8;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s ease;
+  outline: none;
+}
+
+.vum-select:focus,
+.vum-select:hover {
+  border-color: rgba(0,180,255,0.4);
+}
+
+.vum-select option {
+  background: #0d1528;
+  color: #e8edf5;
+}
+
+.vum-select-arrow {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.35);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+/* ── Toggle ── */
+.vum-toggle {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  padding: 0;
+}
+
+.vum-toggle--on {
+  background: rgba(0,180,255,0.85);
+  border-color: transparent;
+  box-shadow: 0 0 12px rgba(0,180,255,0.4);
+}
+
+.vum-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.vum-toggle--on .vum-toggle-thumb {
+  left: 21px;
+}
+
+/* ── Estimate row ── */
+.vum-estimate-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgba(0,180,255,0.04);
+  border: 1px solid rgba(0,180,255,0.12);
+  border-radius: 10px;
+}
+
+.vum-estimate-info-icon {
+  font-size: 14px;
+  color: rgba(0,180,255,0.6);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.vum-estimate-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.vum-estimate-label {
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vum-estimate-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e8edf5;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.vum-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 32px 24px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  flex-wrap: wrap;
+}
+
+.vum-footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.vum-footer-note {
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  text-align: right;
+}
+
+.vum-btn-cancel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.vum-btn-cancel:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.18);
+  color: #e8edf5;
+}
+
+.vum-btn-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 32px;
+  background: linear-gradient(135deg, #00b4ff, #0077cc);
+  border: none;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow:
+    0 0 24px rgba(0,180,255,0.35),
+    0 6px 20px rgba(0,100,200,0.4);
+  transition: all 0.25s ease;
+  letter-spacing: -0.2px;
+}
+
+.vum-btn-start:hover {
+  background: linear-gradient(135deg, #1ac4ff, #0090ee);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 32px rgba(0,180,255,0.5),
+    0 10px 28px rgba(0,100,200,0.5);
+}
+
+.vum-start-arrow {
+  font-size: 18px;
+  margin-left: 4px;
+  transition: transform 0.2s ease;
+}
+
+.vum-btn-start:hover .vum-start-arrow {
+  transform: translateX(3px);
+}
+
+/* ─────────────────────────────────────────
+   PROCESSING SCREEN
+───────────────────────────────────────── */
+.vum-body-processing {
+  display: flex;
+  justify-content: center;
+  padding: 20px 32px;
+  flex: 1;
+}
+
+.vum-processing-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 840px;
+}
+
+/* Scanner rings */
+.vum-scanner-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vum-scanner-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #00b4ff;
+  animation: scannerSpin linear infinite;
+}
+
+.vum-scanner-ring.outer {
+  width: 130px;
+  height: 130px;
+  border-color: rgba(0,180,255,0.15);
+  border-top-color: #00b4ff;
+  animation-duration: 2.4s;
+}
+
+.vum-scanner-ring.mid {
+  width: 96px;
+  height: 96px;
+  border-color: rgba(78,205,196,0.12);
+  border-top-color: #4ecdc4;
+  animation-duration: 1.8s;
+  animation-direction: reverse;
+}
+
+.vum-scanner-ring.inner {
+  width: 62px;
+  height: 62px;
+  border-color: rgba(0,180,255,0.08);
+  border-top-color: rgba(0,180,255,0.6);
+  animation-duration: 1.2s;
+}
+
+@keyframes scannerSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.vum-scanner-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,180,255,0.2);
+  animation: pulseGrow 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseGrow {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.8); opacity: 0.1; }
+}
+
+.vum-scanner-percent {
+  font-size: 22px;
+  font-weight: 800;
+  color: #00b4ff;
+  font-family: monospace;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 16px rgba(0,180,255,0.5);
+}
+
+.vum-proc-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+
+.vum-proc-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.vum-proc-bar-wrap {
+  width: 100%;
+  max-width: 480px;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.vum-proc-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00b4ff, #4ecdc4);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 12px rgba(0,180,255,0.5);
+}
+
+.vum-proc-status {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  margin: 0;
+  min-height: 1.4em;
+}
+
+.vum-proc-elapsed {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  font-family: monospace;
+  margin: 0;
+}
+
+/* Pipeline stages */
+.vum-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.vum-pipeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+}
+
+.vum-pipeline-item.done {
+  background: rgba(78,205,196,0.06);
+  border-color: rgba(78,205,196,0.15);
+}
+
+.vum-pipeline-item.active {
+  background: rgba(0,180,255,0.08);
+  border-color: rgba(0,180,255,0.25);
+  box-shadow: 0 0 14px rgba(0,180,255,0.12);
+}
+
+.vum-pipeline-dot {
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.vum-pipeline-item.done   .vum-pipeline-dot { color: #4ecdc4; }
+.vum-pipeline-item.active .vum-pipeline-dot {
+  color: #00b4ff;
+  animation: pipelinePulse 1s ease-in-out infinite;
+}
+.vum-pipeline-item.pending .vum-pipeline-dot { color: rgba(255,255,255,0.2); }
+
+@keyframes pipelinePulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.vum-pipeline-label {
+  font-size: 9px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.3;
+  color: rgba(255,255,255,0.3);
+  transition: color 0.3s ease;
+}
+
+.vum-pipeline-item.done   .vum-pipeline-label { color: rgba(78,205,196,0.7); }
+.vum-pipeline-item.active .vum-pipeline-label { color: #00b4ff; }
+
+/* ─────────────────────────────────────────
+   CANCEL CONFIRM DIALOG
+───────────────────────────────────────── */
+.vum-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4,10,22,0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  animation: vumBackdropIn 0.2s ease both;
+}
+
+.vum-confirm-box {
+  background: linear-gradient(160deg, rgba(15,23,42,0.99), rgba(7,14,28,0.99));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 32px 36px;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+  animation: vumModalIn 0.25s ease both;
+}
+
+.vum-confirm-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin: 0 0 12px;
+}
+
+.vum-confirm-body {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.vum-confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.vum-btn-continue {
+  padding: 11px 22px;
+  background: linear-gradient(135deg, #00b4ff, #0077cc);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.vum-btn-continue:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,180,255,0.35);
+}
+
+.vum-btn-cancel-job {
+  padding: 11px 22px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.vum-btn-cancel-job:hover {
+  background: rgba(255,107,107,0.08);
+  border-color: rgba(255,107,107,0.2);
+  color: #ff8888;
+}
+
+/* ─────────────────────────────────────────
+   SUCCESS SCREEN
+───────────────────────────────────────── */
+.vum-success-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 36px 32px 28px;
+  flex: 1;
+}
+
+.vum-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(78,205,196,0.12);
+  border: 2px solid rgba(78,205,196,0.4);
+  color: #4ecdc4;
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(78,205,196,0.25);
+  animation: successPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes successPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.vum-success-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.vum-success-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  margin: 0;
+}
+
+.vum-success-meta {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px 24px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vum-success-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.vum-success-row span:first-child { color: rgba(255,255,255,0.4); }
+.vum-success-row span:last-child  { color: #e8edf5; font-weight: 600; }
+
+.vum-success-note {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  margin: 0;
+  font-style: italic;
+}
+
+.vum-success-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.vum-btn-secondary {
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  cursor: not-allowed;
+  font-family: inherit;
+  opacity: 0.5;
+}
+
+.vum-btn-close-modal {
+  padding: 10px 20px;
+  background: rgba(0,180,255,0.1);
+  border: 1px solid rgba(0,180,255,0.2);
+  border-radius: 9px;
+  color: #00b4ff;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.vum-btn-close-modal:hover {
+  background: rgba(0,180,255,0.18);
+  border-color: rgba(0,180,255,0.35);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 860px) {
+  .vum-body {
+    grid-template-columns: 1fr;
+    padding: 16px 20px;
+  }
+
+  .vum-header {
+    padding: 20px 20px 0;
+    flex-wrap: wrap;
+  }
+
+  .vum-steps {
+    padding: 16px 20px 0;
+  }
+
+  .vum-step-desc { display: none; }
+
+  .vum-footer {
+    padding: 16px 20px 20px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .vum-btn-start {
+    justify-content: center;
+  }
+
+  .vum-footer-right {
+    align-items: center;
+  }
+
+  .vum-footer-note {
+    text-align: center;
+  }
+
+  .vum-pipeline {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vum-modal {
+    border-radius: 14px;
+    max-height: 96vh;
+  }
+
+  .vum-title { font-size: 18px; }
+  .vum-secure-badge { display: none; }
+
+  .vum-steps {
+    gap: 4px;
+  }
+
+  .vum-step-info { display: none; }
+
+  .vum-meta-chips {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vum-pipeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vum-select-wrapper {
+    min-width: 120px;
+  }
+}
