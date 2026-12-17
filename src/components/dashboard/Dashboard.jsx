@@ -46,7 +46,7 @@ export default function Dashboard({ onLogout }) {
   const handleStartProcessing = useCallback(({ file, config }) => {
     // Integration point for future backend:
     // POST /api/reconstruction/jobs  { fileName, fileSize, configuration }
-    console.log("[AeroLYRA] Start processing job:", { file: file.name, config });
+    console.log("[VoxelFLY] Start processing job:", { file: file.name, config });
   }, []);
 
   const renderPage = () => {

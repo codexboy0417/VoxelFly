@@ -1,7 +1,7 @@
 /**
  * processingSimulator.js
  *
- * Isolated demo-mode processing simulation for AeroLYRA.
+ * Isolated demo-mode processing simulation for VoxelFLY.
  *
  * DEMO_PROCESSING_MODE = true
  *

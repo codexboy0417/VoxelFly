@@ -103,7 +103,7 @@ export const efficiencyComparison = {
     dataVolume: '18.4 GB',
     processingDuration: '31 min',
   },
-  aeroLyra: {
+  voxelFly: {
     flights: 1,
     flightDuration: '16 min',
     dataVolume: '7.2 GB',

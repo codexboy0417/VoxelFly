@@ -102,7 +102,7 @@ export default function HeroSection({ onVideoSelected, onVideoError }) {
                     <p className="hero-description">
                         Reconstruct. Visualize. Analyze. Transform.
                         <br />
-                        AeroLYRA helps you create accurate 3D models from
+                        VoxelFLY helps you create accurate 3D models from
                         drone videos — in a single, seamless workflow.
                     </p>
 

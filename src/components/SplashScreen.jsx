@@ -44,7 +44,7 @@ function SplashScreen({ onComplete }) {
     <div className="splash-screen" ref={splashRef}>
       <div className="splash-logo" ref={logoRef}>
         <h1>
-          Aero<span>LYRA</span>
+          Voxel<span>FLY</span>
         </h1>
 
         <p>SEE • MAP • MODEL • TRANSFORM</p>

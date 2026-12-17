@@ -19,7 +19,7 @@ export default function LoginCard({ onLogin }) {
 
       <div className="brand">
         <h1>
-          Aero<span>LYRA</span>
+          Voxel<span>FLY</span>
         </h1>
 
         <p>SEE • MAP • MODEL • TRANSFORM</p>

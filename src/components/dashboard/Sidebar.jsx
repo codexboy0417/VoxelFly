@@ -36,7 +36,7 @@ export default function Sidebar({ onLogout, onNavigate, currentPage }) {
       <aside className={`sidebar ${isMobileOpen ? "mobile-open" : ""}`}>
         <div className="sidebar-brand">
           <h1>
-            Aero<span>LYRA</span>
+            Voxel<span>FLY</span>
           </h1>
           <p>SEE • MAP • MODEL • TRANSFORM</p>
         </div>
@@ -66,7 +66,7 @@ export default function Sidebar({ onLogout, onNavigate, currentPage }) {
         </nav>
 
         <div className="sidebar-footer">
-          <p className="version">AeroLYRA v0.1.0</p>
+          <p className="version">VoxelFLY v0.1.0</p>
           <p className="tagline">Built for a Better Tomorrow.</p>
         </div>
       </aside>

@@ -451,7 +451,7 @@ function ProcessingScreen({ progress, currentStageId, statusText, elapsedSeconds
 
       <h2 className="vum-proc-title">Reconstructing 3D Reality</h2>
       <p className="vum-proc-subtitle">
-        AeroLYRA is preparing your drone footage for<br />spatial reconstruction.
+        VoxelFLY is preparing your drone footage for<br />spatial reconstruction.
       </p>
 
       {/* Progress bar */}

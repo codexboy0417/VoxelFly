@@ -36,7 +36,7 @@
 /**
  * @typedef {Object} EfficiencyComparison
  * @property {{ flights: number, flightDuration: string, dataVolume: string, processingDuration: string }} traditional
- * @property {{ flights: number, flightDuration: string, dataVolume: string, processingDuration: string }} aeroLyra
+ * @property {{ flights: number, flightDuration: string, dataVolume: string, processingDuration: string }} voxelFly
  * @property {number} reductionPercentage
  */
 

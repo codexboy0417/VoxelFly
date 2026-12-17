@@ -591,10 +591,10 @@ export const Analytics = ({ onOpenExport, onInspect3D }) => {
               <span className="text-[9px] text-slate-500 block">Processing</span>
             </div>
 
-            {/* Single-Pass AeroLYRA Column */}
+            {/* Single-Pass VoxelFLY Column */}
             <div className="col-span-4 bg-cyan-500/10 border border-cyan-400/40 rounded-xl p-2.5 text-center shadow-[0_0_15px_rgba(6,182,212,0.15)]">
               <span className="text-[9px] uppercase font-bold text-cyan-300 block mb-1">
-                AeroLYRA
+                VoxelFLY
               </span>
               <span className="text-xs font-bold text-white block">
                 1 <span className="text-[9px] font-normal text-cyan-200">Flight</span>
